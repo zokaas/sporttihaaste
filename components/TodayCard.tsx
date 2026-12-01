@@ -7,6 +7,11 @@ import { backlogNow, weekDifficulty } from '@/lib/outlook';
 import { activeWeaknesses } from '@/lib/trio';
 import { strikeWeek } from '@/lib/battle';
 
+const LEVEL_ICON = { easy: '🟢', medium: '🟡', hard: '🔴', mega: '💀' } as const;
+const LEVEL_LABEL = { easy: 'Helppo viikko', medium: 'Keskivaikea viikko', hard: 'Vaikea viikko', mega: 'Megamonsteri' } as const;
+/** Lyhyt vihje: kuinka paljon bonuksia viikon monsteri vaatii lupausten päälle. */
+const LEVEL_TIP = { easy: 'Lupaukset riittää, nautitaan!', medium: 'Bonustreenit ratkaisevat', hard: 'Bonukset ja lisätreenit', mega: 'Joka treeni bonuksella' } as const;
+
 /** Tänään: päivän askeltilanne ja juhlapäivä. Tulevat juhlapäivät ilmoitetaan viikkoa etukäteen. */
 export default function TodayCard({ b, showNextReveal = true }: { b: Battle; showNextReveal?: boolean }) {
   const celebrations = upcomingCelebrations(b, 8);
@@ -31,28 +36,22 @@ export default function TodayCard({ b, showNextReveal = true }: { b: Battle; sho
   return (
     <section className="card">
       <h2 className="display">Tänään {formatDay(b.today)}</h2>
-      {difficulty ? (
-        <div className={`row difficulty ${difficulty.level}`}>
-          <span aria-hidden="true">{difficulty.level === 'easy' ? '🟢' : difficulty.level === 'medium' ? '🟡' : difficulty.level === 'hard' ? '🔴' : '💀'}</span>
+      {/* Järjestys kertoo, mitä lyödään: rästi ensin (iskut osuvat siihen), sitten viikon oma monsteri. */}
+      {backlog ? (
+        <div className="row today-target">
+          <span aria-hidden="true">😈</span>
           <span>
-            <strong>{difficulty.level === 'easy' ? 'Helppo viikko' : difficulty.level === 'medium' ? 'Keskivaikea viikko' : difficulty.level === 'hard' ? 'Vaikea viikko' : 'Megamonsteri'}</strong>
-            {' · '}
-            {difficulty.level === 'easy'
-              ? 'Lupaukset riittää, nautitaan!'
-              : difficulty.level === 'medium'
-                ? 'Vähän lisäpuhtia: bonustreenit ratkaisevat.'
-                : difficulty.level === 'hard'
-                  ? `Nyt tarvitaan lisäefforttia: bonukset ja ylimääräiset treenit.${weak ? ` Heikkous: ${weak}.` : ''}`
-                  : `Kaikki peliin! Joka treeni bonuksella.${weak ? ` Heikkous: ${weak}.` : ''}`}
+            <strong>Nyt lyödään rästiä: {backlog.names.join(' ja ')}</strong>
+            <small>{backlog.hp.toLocaleString('fi-FI')} HP ≈ {backlog.trainings} treeniä{backlogWeak ? ` · 🎯 ${backlogWeak}` : ''}</small>
           </span>
         </div>
       ) : null}
-      {backlog ? (
-        <div className="row">
-          <span aria-hidden="true">😈</span>
+      {difficulty ? (
+        <div className={`row today-target difficulty ${difficulty.level}`}>
+          <span aria-hidden="true">{LEVEL_ICON[difficulty.level]}</span>
           <span>
-            <strong>Ensin rästi: {backlog.names.join(' ja ')} {backlog.hp.toLocaleString('fi-FI')} HP</strong>
-            {` ≈ ${backlog.trainings} treeniä. Se vie viikon alun iskut.${backlogWeak ? ` Heikkous: ${backlogWeak}.` : ''}`}
+            <span>{backlog ? <b className="today-then">Sitten {own?.name ?? 'viikon monsteri'} · </b> : null}<strong>{LEVEL_LABEL[difficulty.level]}</strong></span>
+            <small>{LEVEL_TIP[difficulty.level]}{weak ? ` · 🎯 ${weak}` : ''}</small>
           </span>
         </div>
       ) : null}
