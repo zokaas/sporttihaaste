@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient, monsterImageUrl } from '@/lib/supabase/client';
 import { BOSS_WEEK } from '@/lib/season';
 import { bossWhisper } from '@/lib/boss';
-import { CATEGORIES, SPECIAL_WEAKNESSES, SPORTS, type Sport } from '@/lib/rules';
+import { ALL_SPORTS, CATEGORIES, SPECIAL_WEAKNESSES, SPORTS, type Sport } from '@/lib/rules';
 import { fallLine, stageTaunt, type Line } from '@/lib/taunts';
 import type { MonsterPart } from '@/lib/trio';
 import { FX_STYLES, fxEmojis, parseFx, type FxStyle, type MonsterFx } from '@/lib/fx';
@@ -48,6 +48,7 @@ function WeaknessOptions() {
   return (
     <>
       <option value="">Ei heikkoutta</option>
+      <option value={ALL_SPORTS}>{ALL_SPORTS} (jokainen isku +50 %)</option>
       <optgroup label="Lajiryhmä (kaikki ryhmän lajit)">
         {CATEGORIES.map((w) => <option key={w} value={w}>{w}</option>)}
       </optgroup>

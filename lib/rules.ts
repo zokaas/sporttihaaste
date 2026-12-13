@@ -92,11 +92,14 @@ export function normalizeWeakness<T extends string | null | undefined>(w: T): T 
   return (w && SPECIAL_ALIASES[w] ? SPECIAL_ALIASES[w] : w) as T;
 }
 export const FAMILY_WEAKNESS = 'Urheilu mamun tai lapsen kanssa';
+/** Heikkous, johon jokainen laji osuu (esim. loppupomo): jokainen isku saa +50 %. */
+export const ALL_SPORTS = 'Kaikki lajit';
 /** Viikon erikoisheikkous, jos sellainen on (moniosaisella ensimmäinen). */
 export const specialOf = (weaknesses: Weakness[]) => weaknesses.find((w) => w in SPECIAL_WEAKNESSES) ?? null;
 
 /** Osuuko isku heikkouteen: juuri tämä laji, sen lajiryhmä tai kirjaajan merkitsemä erikoisheikkous. Palauttaa osuman nimen. */
 export function weaknessHit(weaknesses: Weakness[], category: Category, sport?: string, special?: string | null) {
+  if (weaknesses.includes(ALL_SPORTS)) return ALL_SPORTS;
   if (sport && weaknesses.includes(sport)) return sport;
   if (weaknesses.includes(category)) return category;
   return special && special in SPECIAL_WEAKNESSES && weaknesses.includes(special) ? special : null;
