@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { CATEGORIES, SPECIAL_WEAKNESSES, hitDamage, pledgeNote, specialOf, type Category, type Weakness } from '@/lib/rules';
+import { ALL_SPORTS, CATEGORIES, SPECIAL_WEAKNESSES, hitDamage, pledgeNote, specialOf, type Category, type Weakness } from '@/lib/rules';
 import { formatDay } from '@/lib/season';
 import { logHit } from '@/app/kirjaa/actions';
 import Hint from '@/components/Hint';
@@ -125,9 +125,9 @@ export default function HitForm({ days, sports, companions, weakness: weekWeakne
         <select className="input" value={sportName} onChange={(e) => setSportName(e.target.value)}>
           <option value="">Valitse laji</option>
           {CATEGORIES.map((c) => (
-            <optgroup key={c} label={weakness.includes(c) ? `${c} (viikon heikkous)` : c}>
+            <optgroup key={c} label={weakness.includes(c) || weakness.includes(ALL_SPORTS) ? `${c} (viikon heikkous)` : c}>
               {sports.filter((s) => s.category === c).map((s) => (
-                <option key={s.name} value={s.name}>{s.name}{s.value !== 100 ? ` (${s.value}/h)` : ''}{weakness.includes(s.name) ? ' · viikon heikkous!' : ''}</option>
+                <option key={s.name} value={s.name}>{s.name}{s.value !== 100 ? ` (${s.value}/h)` : ''}{weakness.includes(s.name) && !weakness.includes(ALL_SPORTS) ? ' · viikon heikkous!' : ''}</option>
               ))}
             </optgroup>
           ))}

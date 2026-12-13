@@ -237,3 +237,7 @@ assert.equal(pledgeNote(30, 200), '1 h lupaukseen · raskas laji ×2');
   assert.equal(usualBonusPct({}, []), null);
 }
 console.log('HP-realismitestit menivät läpi.');
+
+// Kaikki lajit: jokainen laji osuu heikkouteen.
+assert.equal(hitDamage({ minutes: 60, sportValue: 50, category: 'Muu', sport: 'Jooga', groupSize: 1, celebration: false, weakness: 'Kaikki lajit' }).pct, 50);
+assert.equal(hitDamage({ minutes: 60, sportValue: 100, category: 'Palloilu', sport: 'Padel', groupSize: 3, celebration: false, weakness: ['Kaikki lajit'] }).pct, 100);
